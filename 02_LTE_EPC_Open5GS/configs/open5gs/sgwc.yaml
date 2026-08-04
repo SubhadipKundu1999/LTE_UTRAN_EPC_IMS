@@ -1,0 +1,16 @@
+logger:
+  level: info
+
+sgwc:
+  gtpc:
+    server:
+      - address: __EPC_HOST__
+    client:
+      smf:
+        - address: __EPC_HOST__
+  pfcp:
+    server:
+      - address: __EPC_HOST__
+    client:
+      sgwu:
+        - address: __EPC_HOST__

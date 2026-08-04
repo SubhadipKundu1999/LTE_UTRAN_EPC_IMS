@@ -1,0 +1,21 @@
+logger:
+  level: info
+
+upf:
+  pfcp:
+    server:
+      - address: __EPC_HOST__
+  gtpu:
+    server:
+      - address: __EPC_HOST__
+  session:
+    - subnet: __UE_POOL_INTERNET__
+      gateway: 10.45.0.1
+      dnn: __APN_INTERNET__
+    - subnet: __UE_POOL_IMS__
+      gateway: 10.46.0.1
+      dnn: __APN_IMS__
+  metrics:
+    server:
+      - address: 127.0.0.1
+        port: 9092

@@ -1,0 +1,14 @@
+# Ignore build artifacts / secrets overrides
+*.pcap
+*.log
+runtime/
+**/build/
+.DS_Store
+*.swp
+.env.local
+**/lab_network.env.local
+
+# Large source checkouts if built in-tree (prefer /usr/local/src)
+01_IMS_Kamailio/src/
+02_LTE_EPC_Open5GS/src/
+03_SOFT_eNodeB_LTE_UE/src/

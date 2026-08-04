@@ -1,0 +1,8 @@
+db_uri: mongodb://127.0.0.1/open5gs
+
+logger:
+  level: info
+
+hss:
+  freeDiameter: /etc/freeDiameter/hss.conf
+  sms_over_ims: "sip:smsc.localdomain:7060"

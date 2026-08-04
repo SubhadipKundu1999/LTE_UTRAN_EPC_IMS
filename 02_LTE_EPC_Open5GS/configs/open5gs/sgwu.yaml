@@ -1,0 +1,13 @@
+logger:
+  level: info
+
+sgwu:
+  gtpu:
+    server:
+      - address: __EPC_HOST__
+  pfcp:
+    server:
+      - address: __EPC_HOST__
+    client:
+      sgwc:
+        - address: __EPC_HOST__

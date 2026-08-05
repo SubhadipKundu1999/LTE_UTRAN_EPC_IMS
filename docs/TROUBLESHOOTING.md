@@ -22,7 +22,7 @@
 |---------|--------|
 | Nothing on 5060 | `systemctl status kamailio`; `ss -ulnp` |
 | 401 forever | Domain in Authorization vs `IMS_DOMAIN`; ha1 in DB |
-| DNS fail | `dig @192.168.100.10 NAPTR <IMS_DOMAIN>` |
+| DNS fail | `dig @10.195.138.10 NAPTR <IMS_DOMAIN>` |
 
 ## Soft RAN
 

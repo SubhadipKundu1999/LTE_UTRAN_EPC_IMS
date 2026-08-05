@@ -20,5 +20,5 @@ sudo sngrep   # SIP ladder on this host
 |---------|-------|
 | REGISTER 401 loop | subscriber ha1 / domain mismatch |
 | No SIP from UE | IMS PDN / P-CSCF PCO on EPC; UE IP in 10.46.0.0/16 |
-| DNS NXDOMAIN | dig @192.168.100.10 NAPTR ims.mnc001.mcc001.3gppnetwork.org |
+| DNS NXDOMAIN | dig @10.195.138.10 NAPTR ims.mnc001.mcc001.3gppnetwork.org |
 | Port not open | ss -ulnp \| grep -E '5060\|4060\|6060' |

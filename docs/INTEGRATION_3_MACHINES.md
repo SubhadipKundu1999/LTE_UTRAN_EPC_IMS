@@ -9,9 +9,9 @@ This document is the runbook for wiring **IMS + EPC + soft eNB/UE**.
 
 | Host | Role | IP | Netmask |
 |------|------|-----|---------|
-| Machine 1 | IMS (Kamailio) | `192.168.100.10` | `/24` |
-| Machine 2 | EPC (Open5GS) | `192.168.100.20` | `/24` |
-| Machine 3 | Soft eNB+UE | `192.168.100.30` | `/24` |
+| Machine 1 | IMS (Kamailio) | `10.195.138.10` | `/24` |
+| Machine 2 | EPC (Open5GS) | `10.195.138.20` | `/24` |
+| Machine 3 | Soft eNB+UE | `10.195.138.30` | `/24` |
 
 3. From each host: `ping` the other two.
 4. Clone this repo to the same path on all hosts (example `/opt/LTE_UTRAN_EPC_IMS`).
@@ -68,10 +68,10 @@ sudo ./scripts/07_verify_ims.sh
 
 ```bash
 ss -ulnp | grep -E '5060|4060|6060'
-dig @192.168.100.10 NAPTR ims.mnc001.mcc001.3gppnetwork.org +short
+dig @10.195.138.10 NAPTR ims.mnc001.mcc001.3gppnetwork.org +short
 ```
 
-Point EPC (already configured by templates) P-CSCF at `192.168.100.10`. If you changed IMS IP, re-run EPC `03_configure_epc.sh` and restart `open5gs-smfd`.
+Point EPC (already configured by templates) P-CSCF at `10.195.138.10`. If you changed IMS IP, re-run EPC `03_configure_epc.sh` and restart `open5gs-smfd`.
 
 ## 3. Bring up soft RAN (Machine 3)
 
@@ -106,7 +106,7 @@ sudo journalctl -u open5gs-mmed -n 50 --no-pager
 
 ## 4. End-to-end IMS test
 
-1. Confirm UE has connectivity toward `192.168.100.10` (IMS).  
+1. Confirm UE has connectivity toward `10.195.138.10` (IMS).  
    - If only internet APN is up, add route or bring IMS PDN / use PCO DNS.
 2. From Machine 3:
 

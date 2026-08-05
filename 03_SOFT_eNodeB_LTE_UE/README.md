@@ -9,7 +9,7 @@ Ubuntu **22.04 LTS** host that runs a **software eNodeB** and **software LTE UE*
 | Soft eNodeB | `srsenb` | S1 to Open5GS MME; radio toward UE |
 | Soft UE | `srsue` | Attach, get internet + IMS PDN, SIP client path |
 
-Default IP: **192.168.100.30**
+Default IP: **10.195.138.30**
 
 ## Architecture on this machine
 
@@ -21,7 +21,7 @@ Default IP: **192.168.100.30**
 │    |                       |                │
 │    | PDN IPs               | S1AP / GTP-U   │
 │    v                       v                │
-│  TUN (ue)            EPC 192.168.100.20     │
+│  TUN (ue)            EPC 10.195.138.20     │
 └─────────────────────────────────────────────┘
 ```
 
@@ -29,7 +29,7 @@ ZMQ ports (default): TX `2000` / RX `2001` (cross-connected between eNB and UE).
 
 ## Prerequisites
 
-- Ubuntu 22.04 LTS, static IP `192.168.100.30/24`
+- Ubuntu 22.04 LTS, static IP `10.195.138.30/24`
 - Build tools (script installs)
 - EPC Machine 2 already running (MME + UPF)
 - Matching PLMN **001/01**, TAC **1**, IMSI/Ki/OPc from `lab_network.env`
@@ -66,7 +66,7 @@ sudo ./scripts/06_verify_attach.sh
 ip addr show
 ping -c 2 8.8.8.8          # via internet APN if NAT enabled on EPC
 # SIP REGISTER toward P-CSCF (example with pjsua / sip client)
-# P-CSCF = 192.168.100.10  domain = ims.mnc001.mcc001.3gppnetwork.org
+# P-CSCF = 10.195.138.10  domain = ims.mnc001.mcc001.3gppnetwork.org
 ```
 
 Helper:
@@ -92,7 +92,7 @@ Configs include comments for UHD/bladeRF. For ZMQ lab mode leave `device_name = 
 
 ## Integration checklist
 
-- [ ] eNB `mme_addr = 192.168.100.20`
+- [ ] eNB `mme_addr = 10.195.138.20`
 - [ ] eNB `mcc/mnc/tac` match MME
 - [ ] UE USIM matches HSS subscriber
 - [ ] SCTP 36412 open EPC←RAN

@@ -14,7 +14,7 @@ Ubuntu **22.04 LTS** host that runs the 4G Evolved Packet Core.
 | PCRF | `open5gs-pcrfd` | Diameter |
 | NRF / SCP | optional 5G helpers | kept for package completeness |
 
-Default IP: **192.168.100.20**
+Default IP: **10.195.138.20**
 
 ## Why Open5GS
 
@@ -27,7 +27,7 @@ Open5GS provides a complete open-source EPC suitable for:
 
 ## Prerequisites
 
-- Ubuntu 22.04 LTS, static IP `192.168.100.20/24`
+- Ubuntu 22.04 LTS, static IP `10.195.138.20/24`
 - Kernel IP forwarding enabled (script does this)
 - Free SCTP support for S1AP (`libsctp`)
 
@@ -54,15 +54,15 @@ sudo ./scripts/06_verify_epc.sh
 | `internet` | `10.45.0.0/16` | default data bearer |
 | `ims` | `10.46.0.0/16` | IMS / SIP towards P-CSCF |
 
-P-CSCF PCO address pushed to UE: **`192.168.100.10`** (Machine 1).
+P-CSCF PCO address pushed to UE: **`10.195.138.10`** (Machine 1).
 
 ## S1 towards Machine 3
 
 ```
-srsENB (192.168.100.30)
+srsENB (10.195.138.30)
    |  S1-MME (SCTP 36412)
    v
-MME (192.168.100.20)
+MME (10.195.138.20)
    |
   SGW/UPF GTP-U 2152
 ```
@@ -99,7 +99,7 @@ sudo ./scripts/06_verify_epc.sh
 
 - [ ] MME `gummei.plmn` = 001/01
 - [ ] TAC = 1 listed in MME
-- [ ] UPF/SGWU advertise GTP-U on `192.168.100.20`
+- [ ] UPF/SGWU advertise GTP-U on `10.195.138.20`
 - [ ] SMF has `internet` + `ims` sessions with P-CSCF
 - [ ] Subscriber IMSI `001010000000001` with Ki/OPc matching soft UE
 - [ ] Firewall allows SCTP 36412 and UDP 2152 from RAN host

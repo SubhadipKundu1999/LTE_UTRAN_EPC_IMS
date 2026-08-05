@@ -6,10 +6,10 @@ $TTL 60
         86400
         60 )
     IN NS   ns1.ims.mnc001.mcc001.3gppnetwork.org.
-ns1 IN A    192.168.100.10
-@       IN A    192.168.100.10
-pcscf   IN A    192.168.100.10
-icscf   IN A    192.168.100.10
-scscf   IN A    192.168.100.10
+ns1 IN A    10.195.138.10
+@       IN A    10.195.138.10
+pcscf   IN A    10.195.138.10
+icscf   IN A    10.195.138.10
+scscf   IN A    10.195.138.10
 @ IN NAPTR 10 100 "s" "SIP+D2U" "" _sip._udp.ims.mnc001.mcc001.3gppnetwork.org.
 _sip._udp   IN SRV 0 0 5060 pcscf.ims.mnc001.mcc001.3gppnetwork.org.

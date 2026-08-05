@@ -4,9 +4,9 @@ Three-machine open-source **LTE + IMS** lab for **Ubuntu 22.04 LTS**.
 
 | Machine | Sub-repo | Software | Default IP |
 |---------|----------|----------|------------|
-| **1 — IMS** | [`01_IMS_Kamailio`](01_IMS_Kamailio/) | Kamailio P/I/S-CSCF + MariaDB + BIND9 | `192.168.100.10` |
-| **2 — EPC** | [`02_LTE_EPC_Open5GS`](02_LTE_EPC_Open5GS/) | Open5GS (MME/HSS/SGW/PGW/PCRF) | `192.168.100.20` |
-| **3 — RAN** | [`03_SOFT_eNodeB_LTE_UE`](03_SOFT_eNodeB_LTE_UE/) | srsRAN 4G soft eNB + soft UE (ZMQ RF) | `192.168.100.30` |
+| **1 — IMS** | [`01_IMS_Kamailio`](01_IMS_Kamailio/) | Kamailio P/I/S-CSCF + MariaDB + BIND9 | `10.195.138.10` |
+| **2 — EPC** | [`02_LTE_EPC_Open5GS`](02_LTE_EPC_Open5GS/) | Open5GS (MME/HSS/SGW/PGW/PCRF) | `10.195.138.20` |
+| **3 — RAN** | [`03_SOFT_eNodeB_LTE_UE`](03_SOFT_eNodeB_LTE_UE/) | srsRAN 4G soft eNB + soft UE (ZMQ RF) | `10.195.138.30` |
 
 Shared IP/PLMN/USIM values live in [`shared/ip_plan/lab_network.env`](shared/ip_plan/lab_network.env).
 
@@ -17,7 +17,7 @@ Shared IP/PLMN/USIM values live in [`shared/ip_plan/lab_network.env`](shared/ip_
 ## Architecture
 
 ```
-                         LAB LAN 192.168.100.0/24
+                         LAB LAN 10.195.138.0/24
      ┌───────────────────────────┬───────────────────────────┐
      │                           │                           │
      ▼                           ▼                           ▼
@@ -42,7 +42,7 @@ Shared IP/PLMN/USIM values live in [`shared/ip_plan/lab_network.env`](shared/ip_
    UE `10.45.0.0/16` ↔ UPF GTP-U ↔ optional NAT to WAN.
 
 3. **IMS / VoLTE signalling**  
-   UE gets **IMS APN** `10.46.0.0/16` + **P-CSCF = 192.168.100.10** in PCO  
+   UE gets **IMS APN** `10.46.0.0/16` + **P-CSCF = 10.195.138.10** in PCO  
    → SIP REGISTER/INVITE to Kamailio P-CSCF → I-CSCF → S-CSCF.
 
 ```
@@ -114,7 +114,7 @@ sudo ./scripts/05_start_epc.sh
 sudo ./scripts/06_verify_epc.sh
 ```
 
-Confirm S1AP listen on `192.168.100.20:36412` and subscribers in MongoDB.
+Confirm S1AP listen on `10.195.138.20:36412` and subscribers in MongoDB.
 
 ### 2) Machine 1 — IMS
 
@@ -167,7 +167,7 @@ sudo ./scripts/06_verify_attach.sh
 | Ki / OPc | see `lab_network.env` |
 | APN internet / ims | `internet` / `ims` |
 | IMS domain | `ims.mnc001.mcc001.3gppnetwork.org` |
-| P-CSCF | `192.168.100.10:5060` |
+| P-CSCF | `10.195.138.10:5060` |
 | SIP password (lab) | `ims_lab_pass` |
 
 ---
@@ -177,15 +177,15 @@ sudo ./scripts/06_verify_attach.sh
 **EPC**
 
 ```bash
-sudo ufw allow from 192.168.100.30 proto sctp to any port 36412
-sudo ufw allow from 192.168.100.30 to any port 2152 proto udp
+sudo ufw allow from 10.195.138.30 proto sctp to any port 36412
+sudo ufw allow from 10.195.138.30 to any port 2152 proto udp
 ```
 
 **IMS**
 
 ```bash
-sudo ufw allow from 192.168.100.0/24 to any port 5060,4060,6060 proto udp
-sudo ufw allow from 192.168.100.0/24 to any port 53
+sudo ufw allow from 10.195.138.0/24 to any port 5060,4060,6060 proto udp
+sudo ufw allow from 10.195.138.0/24 to any port 53
 ```
 
 ---

@@ -1,6 +1,6 @@
 # LTE Lab hosts — generated from shared/ip_plan/lab_network.env
 # Appended by shared/scripts/sync_hosts.sh
 
-192.168.100.10  ims.lab.local pcscf.ims.mnc001.mcc001.3gppnetwork.org icscf.ims.mnc001.mcc001.3gppnetwork.org scscf.ims.mnc001.mcc001.3gppnetwork.org ims.mnc001.mcc001.3gppnetwork.org
-192.168.100.20  epc.lab.local mme.localdomain hss.localdomain pcrf.localdomain
-192.168.100.30  ran.lab.local enb.lab.local
+10.195.138.10  ims.lab.local pcscf.ims.mnc001.mcc001.3gppnetwork.org icscf.ims.mnc001.mcc001.3gppnetwork.org scscf.ims.mnc001.mcc001.3gppnetwork.org ims.mnc001.mcc001.3gppnetwork.org
+10.195.138.20  epc.lab.local mme.localdomain hss.localdomain pcrf.localdomain
+10.195.138.30  ran.lab.local enb.lab.local

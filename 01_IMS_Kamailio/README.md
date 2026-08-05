@@ -12,7 +12,7 @@ Ubuntu **22.04 LTS** host that runs the IMS core for the lab VoLTE path.
 | Subscriber DB | MariaDB / MySQL | `127.0.0.1` |
 | DNS (NAPTR/SRV) | BIND9 | `${IMS_HOST}:53` |
 
-Default IP from `shared/ip_plan/lab_network.env`: **192.168.100.10**
+Default IP from `shared/ip_plan/lab_network.env`: **10.195.138.10**
 
 ## Why Kamailio for IMS
 
@@ -27,9 +27,9 @@ Together with Open5GS (internet + ims APNs) and soft UE, this enables SIP REGIST
 ## Prerequisites
 
 - Fresh Ubuntu 22.04 LTS
-- Static IP `192.168.100.10/24` (or edit `lab_network.env`)
+- Static IP `10.195.138.10/24` (or edit `lab_network.env`)
 - Root / sudo
-- Lab LAN reachability to EPC (`192.168.100.20`) and RAN (`192.168.100.30`)
+- Lab LAN reachability to EPC (`10.195.138.20`) and RAN (`10.195.138.30`)
 
 ## Quick install
 
@@ -85,11 +85,11 @@ This lab configures **both** (PCO on EPC + DNS on IMS).
 ## Ports to open (ufw example)
 
 ```bash
-sudo ufw allow from 192.168.100.0/24 to any port 5060 proto udp
-sudo ufw allow from 192.168.100.0/24 to any port 5060 proto tcp
-sudo ufw allow from 192.168.100.0/24 to any port 4060 proto udp
-sudo ufw allow from 192.168.100.0/24 to any port 6060 proto udp
-sudo ufw allow from 192.168.100.0/24 to any port 53
+sudo ufw allow from 10.195.138.0/24 to any port 5060 proto udp
+sudo ufw allow from 10.195.138.0/24 to any port 5060 proto tcp
+sudo ufw allow from 10.195.138.0/24 to any port 4060 proto udp
+sudo ufw allow from 10.195.138.0/24 to any port 6060 proto udp
+sudo ufw allow from 10.195.138.0/24 to any port 53
 ```
 
 ## Verify
@@ -104,7 +104,7 @@ sudo ./scripts/07_verify_ims.sh
 Open5GS must advertise:
 
 - APN `ims` with UE pool `10.46.0.0/16`
-- P-CSCF address `192.168.100.10` in Protocol Configuration Options (PCO)
+- P-CSCF address `10.195.138.10` in Protocol Configuration Options (PCO)
 
 See `02_LTE_EPC_Open5GS` and root `README.md`.
 

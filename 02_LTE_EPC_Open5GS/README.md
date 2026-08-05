@@ -47,6 +47,18 @@ sudo ./scripts/05_start_epc.sh
 sudo ./scripts/06_verify_epc.sh
 ```
 
+## Wipe old install / start over
+
+If you already installed a previous version (wrong IP, broken config):
+
+```bash
+cd 02_LTE_EPC_Open5GS
+sudo ./scripts/00_wipe_epc.sh --deep
+```
+
+Then set host IP to `10.195.138.20/24` and re-run the install steps above.  
+Full guide: [`docs/RESET_AND_REINSTALL.md`](../docs/RESET_AND_REINSTALL.md).
+
 ## APN / PDN design
 
 | APN | UE pool | Purpose |

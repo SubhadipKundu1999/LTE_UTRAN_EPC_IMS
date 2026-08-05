@@ -98,6 +98,11 @@ sudo shared/scripts/sync_hosts.sh
 
 ---
 
+## Already installed an old version?
+
+Wipe and reinstall (especially on the EPC host): **[`docs/RESET_AND_REINSTALL.md`](docs/RESET_AND_REINSTALL.md)**  
+EPC one-liner: `cd 02_LTE_EPC_Open5GS && sudo ./scripts/00_wipe_epc.sh --deep`
+
 ## Integration process (bring-up order)
 
 Full detail: [`docs/INTEGRATION_3_MACHINES.md`](docs/INTEGRATION_3_MACHINES.md).

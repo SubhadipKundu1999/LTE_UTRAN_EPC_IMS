@@ -98,6 +98,14 @@ sudo shared/scripts/sync_hosts.sh
 
 ---
 
+## After power off / reboot — start all 3 machines again
+
+Plain-text runbook: **[`docs/START_ALL_NODES_AFTER_REBOOT.txt`](docs/START_ALL_NODES_AFTER_REBOOT.txt)**
+
+Order every time: **1) EPC (.20) → 2) IMS (.10) → 3) RAN (.30)** (start eNB, then UE).
+
+---
+
 ## Integration process (bring-up order)
 
 Full detail: [`docs/INTEGRATION_3_MACHINES.md`](docs/INTEGRATION_3_MACHINES.md).

@@ -1,6 +1,18 @@
 # Architecture reference
 
-## Node responsibilities
+> **Primary lab path (current):** two-PC Docker Open5GS + ZMQ srsRAN — see root [`README.md`](../README.md).  
+> **Older path:** three-machine bare-metal — [`THREE_MACHINE_BARE_METAL.md`](THREE_MACHINE_BARE_METAL.md).
+
+## Two-PC Docker path (summary)
+
+| Host | IP | Role |
+|------|-----|------|
+| PC-2 | `10.195.138.20` | `docker_open5gs` `4g-volte-deploy.yaml` (EPC + Kamailio IMS) |
+| PC-1 | `10.195.138.30` | srsENB + srsUE over ZMQ; S1AP/GTP-U to PC-2 |
+
+UE pools in that path follow upstream `.env`: `192.168.100.0/24` (internet), `192.168.101.0/24` (ims).
+
+## Node responsibilities (legacy three-machine bare-metal)
 
 ```mermaid
 flowchart LR

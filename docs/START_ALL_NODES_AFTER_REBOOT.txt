@@ -1,0 +1,194 @@
+================================================================================
+  START ALL NODES AFTER POWER OFF / REBOOT
+  Lab: LTE UTRAN + EPC + IMS  |  Ubuntu 22.04 LTS
+  LAN: 10.195.138.0/24
+================================================================================
+
+Machine map
+-----------
+  Machine 1  IMS   Kamailio     10.195.138.10
+  Machine 2  EPC   Open5GS      10.195.138.20
+  Machine 3  RAN   soft eNB+UE  10.195.138.30
+
+IMPORTANT ORDER AFTER POWER ON
+------------------------------
+  1) Power ON Machine 2 (EPC) first and start Open5GS
+  2) Power ON Machine 1 (IMS) and start Kamailio + DNS
+  3) Power ON Machine 3 (RAN) last — start eNB, then UE
+
+  Reason: eNB needs MME; UE needs eNB + EPC; SIP needs IMS reachable.
+
+
+================================================================================
+STEP 0 — On EVERY machine after boot (quick check)
+================================================================================
+
+  ip -br addr
+  # Confirm your role IP is up (.10 / .20 / .30)
+
+  ping -c 2 10.195.138.10
+  ping -c 2 10.195.138.20
+  ping -c 2 10.195.138.30
+
+  cd /opt/LTE_UTRAN_EPC_IMS
+  # (use your real clone path if different)
+
+
+================================================================================
+STEP 1 — MACHINE 2 : EPC (10.195.138.20)   <--- START THIS FIRST
+================================================================================
+
+  cd /opt/LTE_UTRAN_EPC_IMS/02_LTE_EPC_Open5GS
+
+  # Start core (scripts enable services; safe to re-run)
+  sudo ./scripts/05_start_epc.sh
+
+  # OR manual equivalent:
+  #   sudo systemctl start mongod || sudo systemctl start mongodb
+  #   sudo systemctl start open5gs-nrfd open5gs-scpd open5gs-hssd
+  #   sudo systemctl start open5gs-mmed open5gs-sgwcd open5gs-smfd
+  #   sudo systemctl start open5gs-upfd open5gs-sgwud open5gs-pcrfd
+  #   (some installs use open5gs-sgwu instead of open5gs-sgwud)
+
+  # Verify
+  sudo ./scripts/06_verify_epc.sh
+  systemctl is-active open5gs-mmed open5gs-smfd open5gs-hssd
+  ss -lnp | grep 36412 || ss -Slnp | grep 36412
+
+  Expected:
+    - open5gs-mmed / smfd / hssd = active
+    - S1AP listening on port 36412
+
+
+================================================================================
+STEP 2 — MACHINE 1 : IMS (10.195.138.10)
+================================================================================
+
+  cd /opt/LTE_UTRAN_EPC_IMS/01_IMS_Kamailio
+
+  # Start MariaDB + DNS + Kamailio
+  sudo systemctl start mariadb
+  sudo systemctl start named || sudo systemctl start bind9
+  sudo ./scripts/06_start_ims.sh
+
+  # Verify
+  sudo ./scripts/07_verify_ims.sh
+  ss -ulnp | grep -E '5060|4060|6060'
+  dig @10.195.138.10 NAPTR ims.mnc001.mcc001.3gppnetwork.org +short
+
+  Expected:
+    - SIP ports 5060 / 4060 / 6060 listening
+    - DNS NAPTR answer for IMS domain
+
+
+================================================================================
+STEP 3 — MACHINE 3 : Soft eNodeB + UE (10.195.138.30)   <--- LAST
+================================================================================
+
+  cd /opt/LTE_UTRAN_EPC_IMS/03_SOFT_eNodeB_LTE_UE
+
+  # Open TWO terminals (or use tmux)
+
+  # Terminal A — start eNodeB FIRST
+  sudo ./scripts/04_start_enb.sh
+
+  # Wait until log shows something like:
+  #   S1 Setup completed
+  # (means eNB connected to EPC MME)
+
+  # Terminal B — start UE AFTER eNB is up
+  sudo ./scripts/05_start_ue.sh
+
+  # Verify (third terminal)
+  sudo ./scripts/06_verify_attach.sh
+  ip addr show tun_srsue
+
+  Expected:
+    - srsenb and srsue running
+    - UE TUN interface with IP in 10.45.0.0/16
+    - UE log: Network attach successful / RRC Connected
+
+  Optional IMS smoke test (after attach):
+    ./scripts/07_ims_register_test.sh
+
+
+================================================================================
+ONE-PAGE COPY/PASTE (after all machines are powered on)
+================================================================================
+
+--- On EPC (.20) ---
+  cd /opt/LTE_UTRAN_EPC_IMS/02_LTE_EPC_Open5GS
+  sudo ./scripts/05_start_epc.sh
+  sudo ./scripts/06_verify_epc.sh
+
+--- On IMS (.10) ---
+  cd /opt/LTE_UTRAN_EPC_IMS/01_IMS_Kamailio
+  sudo systemctl start mariadb
+  sudo systemctl start named || sudo systemctl start bind9
+  sudo ./scripts/06_start_ims.sh
+  sudo ./scripts/07_verify_ims.sh
+
+--- On RAN (.30) ---
+  cd /opt/LTE_UTRAN_EPC_IMS/03_SOFT_eNodeB_LTE_UE
+  sudo ./scripts/04_start_enb.sh          # terminal 1 — wait for S1 OK
+  sudo ./scripts/05_start_ue.sh           # terminal 2
+  sudo ./scripts/06_verify_attach.sh
+
+
+================================================================================
+SHUTDOWN ORDER (before power off)
+================================================================================
+
+  1) Machine 3:  sudo pkill srsue ; sudo pkill srsenb
+  2) Machine 1:  sudo systemctl stop kamailio
+  3) Machine 2:  sudo systemctl stop 'open5gs-*'
+  Then power off machines.
+
+
+================================================================================
+IF SOMETHING DOES NOT START
+================================================================================
+
+  EPC MME not active
+    -> sudo journalctl -u open5gs-mmed -n 50 --no-pager
+    -> check MongoDB: sudo systemctl start mongod
+
+  eNB: S1 Setup fail
+    -> ping 10.195.138.20
+    -> confirm MME is up on EPC first
+    -> firewall must allow SCTP 36412 from .30 to .20
+
+  UE: no attach / no TUN IP
+    -> start eNB before UE
+    -> check /var/log/srsran/ue.log
+
+  SIP REGISTER fail
+    -> EPC + IMS must be up; UE must be attached
+    -> dig @10.195.138.10 NAPTR ims.mnc001.mcc001.3gppnetwork.org
+    -> ss -ulnp | grep 5060 on IMS
+
+  More help: docs/TROUBLESHOOTING.md
+
+
+================================================================================
+AUTO-START ON BOOT (OPTIONAL)
+================================================================================
+
+  Services already enabled by install scripts usually come back after reboot
+  for Open5GS / Kamailio / MariaDB / BIND.
+
+  Soft eNB and soft UE do NOT auto-start — you must run:
+    sudo ./scripts/04_start_enb.sh
+    sudo ./scripts/05_start_ue.sh
+  every time after Machine 3 boots.
+
+  To check what is enabled on EPC:
+    systemctl is-enabled open5gs-mmed open5gs-smfd open5gs-hssd
+
+  To check on IMS:
+    systemctl is-enabled kamailio mariadb
+
+
+================================================================================
+END OF FILE — docs/START_ALL_NODES_AFTER_REBOOT.txt
+================================================================================

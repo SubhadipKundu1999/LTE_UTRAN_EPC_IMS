@@ -14,6 +14,8 @@ Ubuntu **22.04 LTS** host that runs the IMS core for the lab VoLTE path.
 
 Default IP from `shared/ip_plan/lab_network.env`: **10.195.138.10**
 
+**New to Kamailio or IMS?** Study path (SIP → cfg language → P/I/S-CSCF → this lab’s REGISTER flow): [`../04_KAMAILIO_LEARNING/README.md`](../04_KAMAILIO_LEARNING/README.md).
+
 ## Why Kamailio for IMS
 
 Kamailio is a production-grade SIP / IMS CSCF stack. In this lab it provides:

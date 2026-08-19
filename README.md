@@ -66,10 +66,13 @@ LTE_UTRAN_EPC_IMS/
 │   └── scripts/
 ├── 01_IMS_Kamailio/                   ← Machine 1
 ├── 02_LTE_EPC_Open5GS/                ← Machine 2
-└── 03_SOFT_eNodeB_LTE_UE/             ← Machine 3
+├── 03_SOFT_eNodeB_LTE_UE/             ← Machine 3
+└── 04_KAMAILIO_LEARNING/              ← Kamailio + IMS course (markdown)
 ```
 
-Each numbered folder is a **self-contained sub-project** (own README, install scripts, configs). Clone the whole repo on all three machines; run only the scripts for that machine’s role.
+Each numbered `01`–`03` folder is a **self-contained sub-project** (own README, install scripts, configs). Clone the whole repo on all three machines; run only the scripts for that machine’s role.
+
+**Learn Kamailio / IMS (beginner → LTE VoLTE):** start at [`04_KAMAILIO_LEARNING/README.md`](04_KAMAILIO_LEARNING/README.md). Lessons use this lab’s IPs, ports, and `kamailio-lab.cfg`.
 
 ---
 
